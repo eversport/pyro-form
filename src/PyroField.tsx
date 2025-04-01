@@ -2,7 +2,7 @@ import React from 'react'
 import { getPyroConsumer, PyroContextProps } from './PyroContext'
 import { PyroFieldProps } from './typings'
 
-interface PyroFieldInnerProps<Values, Name extends Extract<keyof Values, string>>
+interface PyroFieldInnerProps<Values extends Record<string, unknown>, Name extends Extract<keyof Values, string>>
   extends PyroFieldProps<Values, Name>,
     Partial<PyroContextProps<Values, Name>> {}
 
@@ -24,7 +24,7 @@ export interface PyroFieldInnerRenderProps<
 }
 
 class PyroFieldInner<
-  Values,
+  Values extends Record<string, unknown>,
   Name extends Extract<keyof Values, string>
 > extends React.PureComponent<PyroFieldInnerProps<Values, Name>> {
   public render() {
@@ -56,7 +56,7 @@ class PyroFieldInner<
   }
 }
 
-export class PyroField<Values> extends React.PureComponent<
+export class PyroField<Values extends Record<string, unknown>> extends React.PureComponent<
   PyroFieldProps<Values, Extract<keyof Values, string>>
 > {
   private PyroConsumer = getPyroConsumer<Values>()

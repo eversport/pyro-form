@@ -19,7 +19,8 @@
     "all:build": "yarn lib:build && yarn example:build && git add public && lint-staged",
     "publish-patch": "git pull origin master && yarn all:build && yarn publish --patch && git push origin master --tags",
     "publish-minor": "git pull origin master && yarn all:build && yarn publish --minor && git push origin master --tags",
-    "publish-major": "git pull origin master && yarn all:build && yarn publish --major && git push origin master --tags"
+    "publish-major": "git pull origin master && yarn all:build && yarn publish --major && git push origin master --tags",
+    "prepare": "husky"
   },
   "lint-staged": {
     "*.{ts,tsx}": [
@@ -57,13 +58,14 @@
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.2.0",
     "@types/html-webpack-plugin": "^3.2.9",
-    "@types/jest": "^24.0.21",
+    "@types/jest": "^29.5.14",
     "@types/react": "^19.0.12",
     "@types/react-dom": "^19.0.4",
     "@types/webpack": "^4.39.5",
     "html-webpack-plugin": "^5.6.3",
     "husky": "^9.1.7",
     "jest": "^29.7.0",
+    "jest-environment-jsdom": "29.7.0",
     "lint-staged": "^9.4.2",
     "prettier": "^1.18.2",
     "react": "^19.1.0",

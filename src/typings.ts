@@ -4,8 +4,8 @@ import { PyroFieldInnerRenderProps } from './PyroField'
 export interface PyroFormValues {
   [key: string]: any
 }
-export type PyroFormErrors<Values extends {}> = Partial<{ [key in keyof Values]: string }>
-export type PyroFormTouched<Values extends {}> = { [key in keyof Values]: boolean }
+export type PyroFormErrors<Values extends Record<string, unknown>> = Partial<{ [key in keyof Values]: string }>
+export type PyroFormTouched<Values extends Record<string, unknown>> = { [key in keyof Values]: boolean }
 
 export interface PyroFieldProps<Values = any, Name extends Extract<keyof Values, string> = any> {
   name: Name
@@ -28,7 +28,7 @@ export interface PyroFormSubmitData<Values> {
   ) => void
 }
 
-export interface RenderProps<Values> {
+export interface RenderProps<Values extends Record<string, unknown>> {
   handleSubmit: () => void
   handleChange: <T extends Extract<keyof Values, string>>(
     name: T,
@@ -40,7 +40,7 @@ export interface RenderProps<Values> {
   errors: PyroFormErrors<Values>
 }
 
-export interface PyroFormProps<Values> {
+export interface PyroFormProps<Values extends Record<string, unknown>> {
   initialValues: Values
   children: ((renderProps: RenderProps<Values>) => React.ReactNode) | React.ReactNode
   errors?: PyroFormErrors<Values>
