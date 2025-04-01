@@ -1,5 +1,5 @@
 import React, { ChangeEvent } from 'react'
-import { getValueFromEvent, PyroField, PyroFormValues } from '../'
+import { getValueFromEvent, PyroField, PyroFormValues } from '../src'
 
 interface InputProps<Name extends string> extends React.InputHTMLAttributes<HTMLInputElement> {
   name: Name

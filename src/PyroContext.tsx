@@ -3,7 +3,7 @@ import { PyroFormErrors, PyroFormTouched } from './typings'
 
 export const PyroContext = React.createContext<PyroContextProps<any, any> | undefined>(undefined)
 
-export const getPyroConsumer = <Values extends {}>() =>
+export const getPyroConsumer = <Values extends Record<string, unknown>>() =>
   (PyroContext.Consumer as any) as React.FC<
     ConsumerProps<PyroContextProps<Values, Extract<keyof Values, string>>>
   >
@@ -11,7 +11,7 @@ export const getPyroConsumer = <Values extends {}>() =>
 export const PyroProvider = PyroContext.Provider
 
 export interface PyroContextProps<
-  Values = {},
+  Values extends Record<string, unknown> = {},
   Name extends Extract<keyof Values, string> = Extract<keyof Values, string>
 > {
   values: Values

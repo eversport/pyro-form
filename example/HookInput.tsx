@@ -1,5 +1,5 @@
 import React from 'react'
-import { PyroFormValues, usePyroField } from '../'
+import { PyroFormValues, usePyroField } from '../src'
 
 interface InputProps<Values extends PyroFormValues>
   extends React.InputHTMLAttributes<HTMLInputElement> {

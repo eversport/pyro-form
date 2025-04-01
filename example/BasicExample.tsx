@@ -1,5 +1,5 @@
 import React from 'react'
-import PyroForm, { Form, PyroFormChangeData } from '../'
+import PyroForm, { Form, PyroFormChangeData } from '../src/'
 import { ComplexInput, SimpleInput } from './CustomInput'
 import HookInput from './HookInput'
 
